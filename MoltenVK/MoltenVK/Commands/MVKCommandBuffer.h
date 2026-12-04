@@ -511,6 +511,8 @@ public:
 
 	/** The current Metal command buffer. */
 	id<MTLCommandBuffer> _mtlCmdBuffer;
+	id<MTLCommandBuffer> getMTLCommandBuffer() { return _mtlCmdBuffer; }
+	void markMetalFXBarrier() { _needsMetalFXBarrier = true; }
 
 	/** The current Metal render encoder. */
 	id<MTLRenderCommandEncoder> _mtlRenderEncoder;
@@ -529,6 +531,9 @@ public:
 
 	/** Indicates whether the current draw is an indexed draw. */
 	bool _isIndexedDraw;
+
+	/** Indicates the next encoder must wait for external (MetalFX) work. */
+	bool _needsMetalFXBarrier = false;
 
 #pragma mark Construction
 

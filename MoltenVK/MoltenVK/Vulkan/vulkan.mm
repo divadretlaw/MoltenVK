@@ -21,6 +21,7 @@
 #include "MVKInstance.h"
 #include "MVKDevice.h"
 #include "MVKCommandPool.h"
+#include "MVKMetalFX.h"
 #include "MVKCommandBuffer.h"
 #include "MVKCmdPipeline.h"
 #include "MVKCmdDraw.h"
@@ -1945,6 +1946,10 @@ MVK_PUBLIC_VULKAN_SYMBOL void vkCmdPushConstants(
     const void*                                 pValues) {
 	
 	MVKTraceVulkanCallStart();
+	if (mvkMFXTryRecord(commandBuffer, layout, stageFlags, offset, size, pValues)) {
+		MVKTraceVulkanCallEnd();
+		return;
+	}
 	MVKAddCmdFrom2Thresholds(PushConstants, size, 64, 128, commandBuffer, layout, stageFlags, offset, size, pValues);
 	MVKTraceVulkanCallEnd();
 }
@@ -3007,6 +3012,11 @@ MVK_PUBLIC_VULKAN_SYMBOL void vkCmdPushConstants2(
     const VkPushConstantsInfo*                  pPushConstantsInfo) {
 
 	MVKTraceVulkanCallStart();
+	if (mvkMFXTryRecord(commandBuffer, pPushConstantsInfo->layout, pPushConstantsInfo->stageFlags,
+						pPushConstantsInfo->offset, pPushConstantsInfo->size, pPushConstantsInfo->pValues)) {
+		MVKTraceVulkanCallEnd();
+		return;
+	}
 	MVKAddCmdFrom2Thresholds(PushConstants, pPushConstantsInfo->size, 64, 128, commandBuffer, pPushConstantsInfo->layout,
 				  pPushConstantsInfo->stageFlags, pPushConstantsInfo->offset, pPushConstantsInfo->size, pPushConstantsInfo->pValues);
 	MVKTraceVulkanCallEnd();

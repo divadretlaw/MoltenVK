@@ -24,6 +24,7 @@
 #include "MVKBuffer.h"
 #include "MVKFramebuffer.h"
 #include "MVKRenderPass.h"
+#include "MVKMetalFX.h"
 #include "mvk_datatypes.hpp"
 #include <algorithm>
 #include <sys/mman.h>
@@ -1797,3 +1798,32 @@ void MVKCmdUpdateBuffer::encode(MVKCommandEncoder* cmdEncoder) {
     }];
 }
 
+
+
+#pragma mark -
+#pragma mark MVKCmdMetalFXScale
+
+VkResult MVKCmdMetalFXScale::setContent(MVKCommandBuffer* cmdBuff, const MVKMetalFXScaleInfo& info) {
+	_info = info;
+	_colorImage = (MVKImage*)_info.color;
+	_outputImage = (MVKImage*)_info.output;
+	_depthImage = _info.depth ? (MVKImage*)_info.depth : nullptr;
+	_motionImage = _info.motion ? (MVKImage*)_info.motion : nullptr;
+	// Magic and size are validated before this is called. Zero in/out dimensions
+	// are allowed: MetalFX then falls back to the texture extents.
+	_isValid = _info.magic == MVK_MFX_MAGIC && _info.size == sizeof(MVKMetalFXScaleInfo) &&
+			   _colorImage && _outputImage;
+	if (!_isValid && mvkMFXLogEnabled()) {
+		fprintf(stderr, "[mvk-mfx] rejected scale cmd magic=%x size=%u color=%p output=%p in=%ux%u out=%ux%u\n",
+				_info.magic, _info.size, _colorImage, _outputImage, _info.inWidth, _info.inHeight, _info.outWidth, _info.outHeight);
+	}
+	// A malformed payload from the private NGX path must not fail the app's
+	// command buffer; just drop the upscale.
+	return VK_SUCCESS;
+}
+
+void MVKCmdMetalFXScale::encode(MVKCommandEncoder* cmdEncoder) {
+	if (!_isValid) { return; }
+	// The MetalFX helper logs the specific reason when it declines to encode.
+	mvkMFXEncodeTemporalScale(cmdEncoder, _info);
+}

@@ -53,6 +53,11 @@ set_target_properties(MoltenVK PROPERTIES SOVERSION ${PROJECT_VERSION_MAJOR})
 
 target_link_libraries(MoltenVK PUBLIC MoltenVK::ShaderConverter)
 
+# MetalFX is optional: weak-link and guard at runtime with @available.
+if(APPLE)
+	target_link_options(MoltenVK PRIVATE "-Wl,-weak_framework,MetalFX")
+endif()
+
 if (NOT MVK_EXCLUDE_CEREAL)
 	include(cereal)
 	target_link_libraries(MoltenVK PRIVATE cereal::cereal)

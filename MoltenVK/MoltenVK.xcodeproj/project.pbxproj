@@ -65,6 +65,7 @@
 		2FEA0A6E24902F9F00EEF3AD /* MVKImage.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB7891C7DFB4800632CA3 /* MVKImage.h */; };
 		2FEA0A6F24902F9F00EEF3AD /* MVKBlockObserver.h in Headers */ = {isa = PBXBuildFile; fileRef = 4553AEFA2251617100E8EBCD /* MVKBlockObserver.h */; };
 		2FEA0A7024902F9F00EEF3AD /* MVKCmdTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB76C1C7DFB4800632CA3 /* MVKCmdTransfer.h */; };
+		8BE0DB17EECD09ADD1EF5042 /* MVKMetalFX.h in Headers */ = {isa = PBXBuildFile; fileRef = B1A100000000000000000007 /* MVKMetalFX.h */; };
 		2FEA0A7224902F9F00EEF3AD /* MVKCmdDraw.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB7741C7DFB4800632CA3 /* MVKCmdDraw.h */; };
 		2FEA0A7324902F9F00EEF3AD /* MVKCommandBuffer.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB7781C7DFB4800632CA3 /* MVKCommandBuffer.h */; };
 		2FEA0A7524902F9F00EEF3AD /* MVKCmdDebug.h in Headers */ = {isa = PBXBuildFile; fileRef = A99C90EC229455B200A061DA /* MVKCmdDebug.h */; };
@@ -110,6 +111,7 @@
 		2FEA0AA224902F9F00EEF3AD /* MTLSamplerDescriptor+MoltenVK.m in Sources */ = {isa = PBXBuildFile; fileRef = A9E53DCD2100B197002781DD /* MTLSamplerDescriptor+MoltenVK.m */; };
 		2FEA0AA324902F9F00EEF3AD /* MVKRenderPass.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB7941C7DFB4800632CA3 /* MVKRenderPass.mm */; };
 		2FEA0AA424902F9F00EEF3AD /* MVKCmdTransfer.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB76D1C7DFB4800632CA3 /* MVKCmdTransfer.mm */; };
+		278C1A2AAE09B44C0C8C5209 /* MVKMetalFX.mm in Sources */ = {isa = PBXBuildFile; fileRef = B1A100000000000000000008 /* MVKMetalFX.mm */; };
 		2FEA0AA524902F9F00EEF3AD /* MVKCmdQueries.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB7711C7DFB4800632CA3 /* MVKCmdQueries.mm */; };
 		2FEA0AA624902F9F00EEF3AD /* mvk_api.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB7AC1C7DFB4800632CA3 /* mvk_api.mm */; };
 		2FEA0AA724902F9F00EEF3AD /* MVKSwapchain.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB79C1C7DFB4800632CA3 /* MVKSwapchain.mm */; };
@@ -157,9 +159,13 @@
 		A94FB7B41C7DFB4800632CA3 /* vk_mvk_moltenvk.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB7691C7DFB4800632CA3 /* vk_mvk_moltenvk.h */; };
 		A94FB7B51C7DFB4800632CA3 /* vk_mvk_moltenvk.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB7691C7DFB4800632CA3 /* vk_mvk_moltenvk.h */; };
 		A94FB7B81C7DFB4800632CA3 /* MVKCmdTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB76C1C7DFB4800632CA3 /* MVKCmdTransfer.h */; };
+		45AE880E9A7F1CA79D805F8A /* MVKMetalFX.h in Headers */ = {isa = PBXBuildFile; fileRef = B1A100000000000000000007 /* MVKMetalFX.h */; };
 		A94FB7B91C7DFB4800632CA3 /* MVKCmdTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB76C1C7DFB4800632CA3 /* MVKCmdTransfer.h */; };
+		D18DB2C4E4BB238707CE6873 /* MVKMetalFX.h in Headers */ = {isa = PBXBuildFile; fileRef = B1A100000000000000000007 /* MVKMetalFX.h */; };
 		A94FB7BA1C7DFB4800632CA3 /* MVKCmdTransfer.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB76D1C7DFB4800632CA3 /* MVKCmdTransfer.mm */; };
+		A5E6E7B8497DE07509266039 /* MVKMetalFX.mm in Sources */ = {isa = PBXBuildFile; fileRef = B1A100000000000000000008 /* MVKMetalFX.mm */; };
 		A94FB7BB1C7DFB4800632CA3 /* MVKCmdTransfer.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB76D1C7DFB4800632CA3 /* MVKCmdTransfer.mm */; };
+		420525CCF714337516C637C3 /* MVKMetalFX.mm in Sources */ = {isa = PBXBuildFile; fileRef = B1A100000000000000000008 /* MVKMetalFX.mm */; };
 		A94FB7BC1C7DFB4800632CA3 /* MVKCmdPipeline.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB76E1C7DFB4800632CA3 /* MVKCmdPipeline.h */; };
 		A94FB7BD1C7DFB4800632CA3 /* MVKCmdPipeline.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB76E1C7DFB4800632CA3 /* MVKCmdPipeline.h */; };
 		A94FB7BE1C7DFB4800632CA3 /* MVKCmdPipeline.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB76F1C7DFB4800632CA3 /* MVKCmdPipeline.mm */; };
@@ -458,6 +464,7 @@
 		DCFD7F122A45BC6E007BBBF7 /* MVKImage.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB7891C7DFB4800632CA3 /* MVKImage.h */; };
 		DCFD7F132A45BC6E007BBBF7 /* MVKBlockObserver.h in Headers */ = {isa = PBXBuildFile; fileRef = 4553AEFA2251617100E8EBCD /* MVKBlockObserver.h */; };
 		DCFD7F142A45BC6E007BBBF7 /* MVKCmdTransfer.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB76C1C7DFB4800632CA3 /* MVKCmdTransfer.h */; };
+		34E7FC9E9EDF4156134F7839 /* MVKMetalFX.h in Headers */ = {isa = PBXBuildFile; fileRef = B1A100000000000000000007 /* MVKMetalFX.h */; };
 		DCFD7F162A45BC6E007BBBF7 /* MVKCmdDraw.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB7741C7DFB4800632CA3 /* MVKCmdDraw.h */; };
 		DCFD7F172A45BC6E007BBBF7 /* MVKCommandBuffer.h in Headers */ = {isa = PBXBuildFile; fileRef = A94FB7781C7DFB4800632CA3 /* MVKCommandBuffer.h */; };
 		DCFD7F192A45BC6E007BBBF7 /* MVKCmdDebug.h in Headers */ = {isa = PBXBuildFile; fileRef = A99C90EC229455B200A061DA /* MVKCmdDebug.h */; };
@@ -504,6 +511,7 @@
 		DCFD7F492A45BC6E007BBBF7 /* MTLSamplerDescriptor+MoltenVK.m in Sources */ = {isa = PBXBuildFile; fileRef = A9E53DCD2100B197002781DD /* MTLSamplerDescriptor+MoltenVK.m */; };
 		DCFD7F4A2A45BC6E007BBBF7 /* MVKRenderPass.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB7941C7DFB4800632CA3 /* MVKRenderPass.mm */; };
 		DCFD7F4B2A45BC6E007BBBF7 /* MVKCmdTransfer.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB76D1C7DFB4800632CA3 /* MVKCmdTransfer.mm */; };
+		E163F0ADBA90E8CBBCB54CE1 /* MVKMetalFX.mm in Sources */ = {isa = PBXBuildFile; fileRef = B1A100000000000000000008 /* MVKMetalFX.mm */; };
 		DCFD7F4C2A45BC6E007BBBF7 /* MVKCmdQueries.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB7711C7DFB4800632CA3 /* MVKCmdQueries.mm */; };
 		DCFD7F4D2A45BC6E007BBBF7 /* mvk_api.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB7AC1C7DFB4800632CA3 /* mvk_api.mm */; };
 		DCFD7F4E2A45BC6E007BBBF7 /* MVKSwapchain.mm in Sources */ = {isa = PBXBuildFile; fileRef = A94FB79C1C7DFB4800632CA3 /* MVKSwapchain.mm */; };
@@ -647,6 +655,8 @@
 		A94FB7691C7DFB4800632CA3 /* vk_mvk_moltenvk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = vk_mvk_moltenvk.h; sourceTree = "<group>"; };
 		A94FB76C1C7DFB4800632CA3 /* MVKCmdTransfer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVKCmdTransfer.h; sourceTree = "<group>"; };
 		A94FB76D1C7DFB4800632CA3 /* MVKCmdTransfer.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = MVKCmdTransfer.mm; sourceTree = "<group>"; };
+		B1A100000000000000000007 /* MVKMetalFX.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVKMetalFX.h; sourceTree = "<group>"; };
+		B1A100000000000000000008 /* MVKMetalFX.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = MVKMetalFX.mm; sourceTree = "<group>"; };
 		A94FB76E1C7DFB4800632CA3 /* MVKCmdPipeline.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVKCmdPipeline.h; sourceTree = "<group>"; };
 		A94FB76F1C7DFB4800632CA3 /* MVKCmdPipeline.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = MVKCmdPipeline.mm; sourceTree = "<group>"; };
 		A94FB7701C7DFB4800632CA3 /* MVKCmdQueries.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MVKCmdQueries.h; sourceTree = "<group>"; };
@@ -894,7 +904,9 @@
 				A94FB7721C7DFB4800632CA3 /* MVKCmdRendering.h */,
 				A94FB7731C7DFB4800632CA3 /* MVKCmdRendering.mm */,
 				A94FB76C1C7DFB4800632CA3 /* MVKCmdTransfer.h */,
+				B1A100000000000000000007 /* MVKMetalFX.h */,
 				A94FB76D1C7DFB4800632CA3 /* MVKCmdTransfer.mm */,
+				B1A100000000000000000008 /* MVKMetalFX.mm */,
 				A94FB7761C7DFB4800632CA3 /* MVKCommand.h */,
 				A94FB7781C7DFB4800632CA3 /* MVKCommandBuffer.h */,
 				A94FB7791C7DFB4800632CA3 /* MVKCommandBuffer.mm */,
@@ -1169,6 +1181,7 @@
 				2FEA0A6E24902F9F00EEF3AD /* MVKImage.h in Headers */,
 				2FEA0A6F24902F9F00EEF3AD /* MVKBlockObserver.h in Headers */,
 				2FEA0A7024902F9F00EEF3AD /* MVKCmdTransfer.h in Headers */,
+				8BE0DB17EECD09ADD1EF5042 /* MVKMetalFX.h in Headers */,
 				2FEA0A7224902F9F00EEF3AD /* MVKCmdDraw.h in Headers */,
 				A9B3D73C29F9B3B100745CD4 /* mvk_deprecated_api.h in Headers */,
 				2FEA0A7324902F9F00EEF3AD /* MVKCommandBuffer.h in Headers */,
@@ -1254,6 +1267,7 @@
 				A94FB7F01C7DFB4800632CA3 /* MVKImage.h in Headers */,
 				4553AEFD2251617100E8EBCD /* MVKBlockObserver.h in Headers */,
 				A94FB7B81C7DFB4800632CA3 /* MVKCmdTransfer.h in Headers */,
+				45AE880E9A7F1CA79D805F8A /* MVKMetalFX.h in Headers */,
 				A94FB7C81C7DFB4800632CA3 /* MVKCmdDraw.h in Headers */,
 				A94FB7D01C7DFB4800632CA3 /* MVKCommandBuffer.h in Headers */,
 				A99C90EE229455B300A061DA /* MVKCmdDebug.h in Headers */,
@@ -1330,6 +1344,7 @@
 				A94FB7F11C7DFB4800632CA3 /* MVKImage.h in Headers */,
 				4553AEFE2251617100E8EBCD /* MVKBlockObserver.h in Headers */,
 				A94FB7B91C7DFB4800632CA3 /* MVKCmdTransfer.h in Headers */,
+				D18DB2C4E4BB238707CE6873 /* MVKMetalFX.h in Headers */,
 				A987B668289AFB6100F933C8 /* MVKDevice.h in Headers */,
 				A94FB7C91C7DFB4800632CA3 /* MVKCmdDraw.h in Headers */,
 				A94FB7D11C7DFB4800632CA3 /* MVKCommandBuffer.h in Headers */,
@@ -1432,6 +1447,7 @@
 				DCFD7F122A45BC6E007BBBF7 /* MVKImage.h in Headers */,
 				DCFD7F132A45BC6E007BBBF7 /* MVKBlockObserver.h in Headers */,
 				DCFD7F142A45BC6E007BBBF7 /* MVKCmdTransfer.h in Headers */,
+				34E7FC9E9EDF4156134F7839 /* MVKMetalFX.h in Headers */,
 				DCFD7F162A45BC6E007BBBF7 /* MVKCmdDraw.h in Headers */,
 				A9AB952E2B3EDFCC00C4E967 /* MVKInflectionMap.h in Headers */,
 				DCFD7F172A45BC6E007BBBF7 /* MVKCommandBuffer.h in Headers */,
@@ -2113,6 +2129,7 @@
 				2FEA0AA224902F9F00EEF3AD /* MTLSamplerDescriptor+MoltenVK.m in Sources */,
 				2FEA0AA324902F9F00EEF3AD /* MVKRenderPass.mm in Sources */,
 				2FEA0AA424902F9F00EEF3AD /* MVKCmdTransfer.mm in Sources */,
+				278C1A2AAE09B44C0C8C5209 /* MVKMetalFX.mm in Sources */,
 				2FEA0AA524902F9F00EEF3AD /* MVKCmdQueries.mm in Sources */,
 				2FEA0AA624902F9F00EEF3AD /* mvk_api.mm in Sources */,
 				2FEA0AA724902F9F00EEF3AD /* MVKSwapchain.mm in Sources */,
@@ -2175,6 +2192,7 @@
 				A9E53DD72100B197002781DD /* MTLSamplerDescriptor+MoltenVK.m in Sources */,
 				A94FB8061C7DFB4800632CA3 /* MVKRenderPass.mm in Sources */,
 				A94FB7BA1C7DFB4800632CA3 /* MVKCmdTransfer.mm in Sources */,
+				A5E6E7B8497DE07509266039 /* MVKMetalFX.mm in Sources */,
 				A94FB7C21C7DFB4800632CA3 /* MVKCmdQueries.mm in Sources */,
 				A94FB8301C7DFB4800632CA3 /* mvk_api.mm in Sources */,
 				A94FB8161C7DFB4800632CA3 /* MVKSwapchain.mm in Sources */,
@@ -2230,6 +2248,7 @@
 				A9E53DD82100B197002781DD /* MTLSamplerDescriptor+MoltenVK.m in Sources */,
 				A94FB8071C7DFB4800632CA3 /* MVKRenderPass.mm in Sources */,
 				A94FB7BB1C7DFB4800632CA3 /* MVKCmdTransfer.mm in Sources */,
+				420525CCF714337516C637C3 /* MVKMetalFX.mm in Sources */,
 				A94FB7C31C7DFB4800632CA3 /* MVKCmdQueries.mm in Sources */,
 				A94FB8311C7DFB4800632CA3 /* mvk_api.mm in Sources */,
 				A94FB8171C7DFB4800632CA3 /* MVKSwapchain.mm in Sources */,
@@ -2313,6 +2332,7 @@
 				DCFD7F492A45BC6E007BBBF7 /* MTLSamplerDescriptor+MoltenVK.m in Sources */,
 				DCFD7F4A2A45BC6E007BBBF7 /* MVKRenderPass.mm in Sources */,
 				DCFD7F4B2A45BC6E007BBBF7 /* MVKCmdTransfer.mm in Sources */,
+				E163F0ADBA90E8CBBCB54CE1 /* MVKMetalFX.mm in Sources */,
 				DCFD7F4C2A45BC6E007BBBF7 /* MVKCmdQueries.mm in Sources */,
 				DCFD7F4D2A45BC6E007BBBF7 /* mvk_api.mm in Sources */,
 				DCFD7F4E2A45BC6E007BBBF7 /* MVKSwapchain.mm in Sources */,
@@ -2403,6 +2423,8 @@
 				EXECUTABLE_PREFIX = lib;
 				LD_DYLIB_INSTALL_NAME = "@rpath/lib${PRODUCT_NAME}.dylib";
 				OTHER_LDFLAGS = (
+					"-weak_framework",
+					MetalFX,
 					"-all_load",
 					"-w",
 				);
@@ -2416,6 +2438,8 @@
 				EXECUTABLE_PREFIX = lib;
 				LD_DYLIB_INSTALL_NAME = "@rpath/lib${PRODUCT_NAME}.dylib";
 				OTHER_LDFLAGS = (
+					"-weak_framework",
+					MetalFX,
 					"-all_load",
 					"-w",
 				);
@@ -2457,6 +2481,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_DYLIB_INSTALL_NAME = "@rpath/${PRODUCT_NAME}.framework/${PRODUCT_NAME}";
 				OTHER_LDFLAGS = (
+					"-weak_framework",
+					MetalFX,
 					"-all_load",
 					"-w",
 				);
@@ -2470,6 +2496,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_DYLIB_INSTALL_NAME = "@rpath/${PRODUCT_NAME}.framework/${PRODUCT_NAME}";
 				OTHER_LDFLAGS = (
+					"-weak_framework",
+					MetalFX,
 					"-all_load",
 					"-w",
 				);
@@ -2511,6 +2539,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_DYLIB_INSTALL_NAME = "@rpath/${PRODUCT_NAME}.framework/${PRODUCT_NAME}";
 				OTHER_LDFLAGS = (
+					"-weak_framework",
+					MetalFX,
 					"-all_load",
 					"-w",
 				);
@@ -2528,6 +2558,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_DYLIB_INSTALL_NAME = "@rpath/${PRODUCT_NAME}.framework/${PRODUCT_NAME}";
 				OTHER_LDFLAGS = (
+					"-weak_framework",
+					MetalFX,
 					"-all_load",
 					"-w",
 				);
@@ -2545,6 +2577,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_DYLIB_INSTALL_NAME = "@rpath/${PRODUCT_NAME}.framework/${PRODUCT_NAME}";
 				OTHER_LDFLAGS = (
+					"-weak_framework",
+					MetalFX,
 					"-all_load",
 					"-w",
 				);
@@ -2558,6 +2592,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_DYLIB_INSTALL_NAME = "@rpath/${PRODUCT_NAME}.framework/${PRODUCT_NAME}";
 				OTHER_LDFLAGS = (
+					"-weak_framework",
+					MetalFX,
 					"-all_load",
 					"-w",
 				);

@@ -23,6 +23,7 @@
 #include "MVKCommandResourceFactory.h"
 #include "MVKFoundation.h"
 #include "MVKSmallVector.h"
+#include "MVKMetalFX.h"
 
 #import <Metal/Metal.h>
 
@@ -446,4 +447,27 @@ protected:
 	MVKBuffer* _dstBuffer;
     VkDeviceSize _dstOffset;
     VkDeviceSize _dataSize;
+};
+
+
+#pragma mark -
+#pragma mark MVKCmdMetalFXScale
+
+/** Vulkan command to perform a MetalFX temporal upscale. */
+class MVKCmdMetalFXScale : public MVKCommand {
+
+public:
+	VkResult setContent(MVKCommandBuffer* cmdBuff, const MVKMetalFXScaleInfo& info);
+
+	void encode(MVKCommandEncoder* cmdEncoder) override;
+
+protected:
+	MVKCommandTypePool<MVKCommand>* getTypePool(MVKCommandPool* cmdPool) override;
+
+	MVKMetalFXScaleInfo _info = {};
+	MVKImage* _colorImage = nullptr;
+	MVKImage* _outputImage = nullptr;
+	MVKImage* _depthImage = nullptr;
+	MVKImage* _motionImage = nullptr;
+	bool _isValid = false;
 };

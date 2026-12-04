@@ -509,6 +509,8 @@ protected:
 	MVKPhysicalDeviceVulkan14NoExtFeatures _vulkan14NoExtFeatures;
 	MVKPhysicalDeviceMetalFeatures _metalFeatures;
 	VkPhysicalDeviceProperties _properties;
+	uint32_t _nativeVendorID = 0;
+	uint32_t _nativeDeviceID = 0;
 	VkPhysicalDeviceTexelBufferAlignmentProperties _texelBuffAlignProperties;
 	VkPhysicalDeviceMemoryProperties _memoryProperties;
 	MVKSmallVector<MVKQueueFamily*, kMVKQueueFamilyCount> _queueFamilies;
@@ -534,6 +536,9 @@ protected:
 
 #pragma mark -
 #pragma mark MVKDevice
+
+struct MVKMetalFXScalerCache;
+void mvkMFXDestroyCache(MVKDevice* dev);
 
 typedef enum {
 	MVKActivityPerformanceValueTypeDuration,
@@ -931,6 +936,10 @@ public:
 	/** Returns the GPU sample counter used for timestamps. */
 	id<MTLCounterSet> getTimestampMTLCounterSet() { return _physicalDevice->_timestampMTLCounterSet; }
 
+	/** MetalFX temporal scaler cache (owned, lazy). */
+	MVKMetalFXScalerCache* getMetalFXScalerCache() { return _metalFXScalerCache; }
+	void setMetalFXScalerCache(MVKMetalFXScalerCache* cache) { _metalFXScalerCache = cache; }
+
     /** Returns the memory type index corresponding to the specified Metal memory storage mode. */
     uint32_t getVulkanMemoryTypeIndex(MTLStorageMode mtlStorageMode);
 
@@ -1114,6 +1123,7 @@ protected:
 #if MVK_XCODE_16
 	id<MTLResidencySet> _residencySet = nil;
 #endif
+	MVKMetalFXScalerCache* _metalFXScalerCache = nullptr;
 	uint32_t _visibilityBufferCount = 0;
 	int _capturePipeFileDesc = -1;
 	bool _isPerformanceTracking = false;

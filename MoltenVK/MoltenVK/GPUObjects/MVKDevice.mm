@@ -31,6 +31,7 @@
 #include "MVKSync.h"
 #include "MVKCommandPool.h"
 #include "MVKFoundation.h"
+#include "MVKMetalFX.h"
 #include "MVKStrings.h"
 #include <MoltenVKShaderConverter/SPIRVToMSLConverter.h>
 
@@ -825,6 +826,13 @@ void MVKPhysicalDevice::getFeatures(VkPhysicalDeviceFeatures2* features) {
 void MVKPhysicalDevice::getProperties(VkPhysicalDeviceProperties* properties) {
 	updateTimestampPeriod();
 	*properties = _properties;
+	if (mvkMFXSpoofNVIDIA()) {
+		properties->vendorID = 0x10DE;
+		properties->deviceID = 0x2704;
+		strlcpy(properties->deviceName, "NVIDIA GeForce RTX 4080", VK_MAX_PHYSICAL_DEVICE_NAME_SIZE);
+		// Match NivoVK layer: (581<<22)|(57<<14)
+		properties->driverVersion = (581u << 22) | (57u << 14);
+	}
 }
 
 void MVKPhysicalDevice::getProperties(VkPhysicalDeviceProperties2* properties) {
@@ -2477,7 +2485,8 @@ void MVKPhysicalDevice::initMetalFeatures() {
 	_metalFeatures.maxSwapchainImageCount = kMVKMaxSwapchainImageCount;
 
 	// GPU-specific features
-	switch (_properties.vendorID) {
+	uint32_t nativeVendorID = _nativeVendorID ? _nativeVendorID : _properties.vendorID;
+	switch (nativeVendorID) {
 		case kAMDVendorId:
 			_metalFeatures.clearColorFloatRounding = MVK_FLOAT_ROUNDING_DOWN;
 			break;
@@ -2497,7 +2506,7 @@ void MVKPhysicalDevice::initMetalFeatures() {
 
 	// AMD support for MTLHeap is buggy.
 	auto cfgUseMTLHeap = getMVKConfig().useMTLHeap;
-	auto allowMTLHeap = (_properties.vendorID == kAMDVendorId
+	auto allowMTLHeap = (nativeVendorID == kAMDVendorId
 	                     ? cfgUseMTLHeap == MVK_CONFIG_USE_MTLHEAP_ALWAYS
 	                     : cfgUseMTLHeap != MVK_CONFIG_USE_MTLHEAP_NEVER);
 	_metalFeatures.placementHeaps = allowMTLHeap && (supportsMTLGPUFamily(Apple2) || supportsMTLGPUFamily(Mac2));
@@ -3174,6 +3183,7 @@ static uint32_t mvkGetEntryProperty(io_registry_entry_t entry, CFStringRef prope
 }
 
 void MVKPhysicalDevice::initGPUInfoProperties() {
+	mvkMFXLogBuildActive();
 	_properties.deviceType = _hasUnifiedMemory ? VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU : VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU;
 	strlcpy(_properties.deviceName, _mtlDevice.name.UTF8String, VK_MAX_PHYSICAL_DEVICE_NAME_SIZE);
 
@@ -3184,6 +3194,13 @@ void MVKPhysicalDevice::initGPUInfoProperties() {
 	if (_gpuCapabilities.isAppleGPU) {
 		_properties.vendorID = kAppleVendorId;
 		_properties.deviceID = getHighestGPUCapability();
+		_nativeVendorID = _properties.vendorID;
+		_nativeDeviceID = _properties.deviceID;
+		if (mvkMFXSpoofNVIDIA()) {
+			_properties.vendorID = 0x10DE;
+			_properties.deviceID = 0x2704;
+			strlcpy(_properties.deviceName, "NVIDIA GeForce RTX 4080", VK_MAX_PHYSICAL_DEVICE_NAME_SIZE);
+		}
 		return;
 	}
 
@@ -3226,6 +3243,13 @@ void MVKPhysicalDevice::initGPUInfoProperties() {
 			}
 		}
 		IOObjectRelease(entryIterator);
+	}
+	_nativeVendorID = _properties.vendorID;
+	_nativeDeviceID = _properties.deviceID;
+	if (mvkMFXSpoofNVIDIA()) {
+		_properties.vendorID = 0x10DE;
+		_properties.deviceID = 0x2704;
+		strlcpy(_properties.deviceName, "NVIDIA GeForce RTX 4080", VK_MAX_PHYSICAL_DEVICE_NAME_SIZE);
 	}
 }
 
@@ -5593,6 +5617,7 @@ MVKDevice::~MVKDevice() {
 	}
 
 	if (_commandResourceFactory) { _commandResourceFactory->destroy(); }
+	mvkMFXDestroyCache(this);
 
 	for (auto &fences: _barrierFences) for (auto fence: fences) [fence release];
 

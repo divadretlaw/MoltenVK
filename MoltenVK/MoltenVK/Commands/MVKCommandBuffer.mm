@@ -793,6 +793,7 @@ void MVKCommandEncoder::encodeBarrierUpdates() {
 void MVKCommandEncoder::beginMetalRenderPass(MVKCommandUse cmdUse) {
 
     endCurrentMetalEncoding();
+	if (_needsMetalFXBarrier) { setBarrier(~0ull, ~0ull); _needsMetalFXBarrier = false; }
 
 	bool isRestart = cmdUse == kMVKCommandUseRestartSubpass;
     MTLRenderPassDescriptor* mtlRPDesc = [MTLRenderPassDescriptor renderPassDescriptor];
@@ -1194,7 +1195,8 @@ id<MTLComputeCommandEncoder> MVKCommandEncoder::getMTLComputeEncoder(MVKCommandU
 		}
 		_cmdBuffer->setMetalObjectLabel(_mtlComputeEncoder, mvkMTLComputeCommandEncoderLabel(cmdUse));
 	}
-	if (needWaits) {
+	if (needWaits || _needsMetalFXBarrier) {
+		if (_needsMetalFXBarrier) { setBarrier(~0ull, ~0ull); _needsMetalFXBarrier = false; }
 		encodeBarrierWaits(cmdUse);
 	}
 	return _mtlComputeEncoder;
@@ -1213,7 +1215,8 @@ id<MTLBlitCommandEncoder> MVKCommandEncoder::getMTLBlitEncoder(MVKCommandUse cmd
         _mtlBlitEncoderUse = cmdUse;
 		_cmdBuffer->setMetalObjectLabel(_mtlBlitEncoder, mvkMTLBlitCommandEncoderLabel(cmdUse));
     }
-	if (needWaits) {
+	if (needWaits || _needsMetalFXBarrier) {
+		if (_needsMetalFXBarrier) { setBarrier(~0ull, ~0ull); _needsMetalFXBarrier = false; }
 		encodeBarrierWaits(cmdUse);
 	}
 	return _mtlBlitEncoder;
